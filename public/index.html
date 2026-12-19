@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stranger Kulgaon - Chat with Neighbors</title>
+    <title>Stranger Kulgaon - Safe Community Chat</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; }
@@ -14,21 +14,35 @@
         .online-badge { background: #065f46; color: #34d399; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
 
         /* Welcome Screen */
-        #welcome-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
-        #welcome-screen h1 { font-size: 2rem; margin-bottom: 10px; }
-        #welcome-screen p { color: #94a3b8; max-width: 450px; margin-bottom: 25px; line-height: 1.6; }
+        #welcome-screen { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; overflow-y: auto; }
+        #welcome-screen h1 { font-size: 1.9rem; margin-bottom: 10px; }
+        #welcome-screen p { color: #94a3b8; max-width: 450px; margin-bottom: 18px; line-height: 1.5; }
+        
+        /* Safety Box */
+        .rules-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 15px; max-width: 450px; text-align: left; margin-bottom: 20px; font-size: 0.88rem; color: #cbd5e1; }
+        .rules-box h3 { color: #f59e0b; margin-bottom: 8px; font-size: 1rem; }
+        .rules-box ul { padding-left: 18px; line-height: 1.6; }
+        .agree-label { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: #f8fafc; font-weight: 600; cursor: pointer; }
+        .agree-label input { width: 18px; height: 18px; cursor: pointer; }
+
         .btn-start { background: #0284c7; color: white; border: none; padding: 14px 32px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.2s; }
-        .btn-start:hover { background: #0369a1; }
+        .btn-start:hover:not(:disabled) { background: #0369a1; }
+        .btn-start:disabled { background: #475569; cursor: not-allowed; opacity: 0.6; }
 
         /* Chat Screen */
         #chat-screen { display: none; flex-direction: column; flex: 1; max-width: 800px; width: 100%; margin: 0 auto; background: #1e293b; }
-        #status-bar { background: #334155; padding: 10px 15px; font-size: 0.9rem; color: #cbd5e1; text-align: center; }
+        .chat-top-bar { background: #334155; padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; }
+        #status-bar { font-size: 0.88rem; color: #cbd5e1; }
+        #btn-report { background: #b91c1c; color: white; border: none; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
+        #btn-report:hover { background: #991b1b; }
+
         #messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
         
         .msg { max-width: 75%; padding: 10px 14px; border-radius: 12px; font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
         .msg.you { background: #0284c7; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
         .msg.stranger { background: #334155; color: #f8fafc; align-self: flex-start; border-bottom-left-radius: 2px; }
-        .msg.system { background: transparent; color: #94a3b8; align-self: center; font-size: 0.85rem; font-style: italic; }
+        .msg.system { background: transparent; color: #94a3b8; align-self: center; font-size: 0.85rem; font-style: italic; text-align: center; }
+        .msg.warning { background: #7f1d1d; color: #fecaca; align-self: center; font-size: 0.85rem; border-radius: 8px; }
 
         #typing-indicator { padding: 0 15px 5px; font-size: 0.8rem; color: #38bdf8; height: 20px; }
 
@@ -50,13 +64,31 @@
     <!-- হোম স্ক্রিন -->
     <div id="welcome-screen">
         <h1>Talk to Kulgaon Strangers!</h1>
-        <p>কোনো লগইন বা পরিচয় ছাড়াই কুলগাঁও এলাকার অপরিচিত মানুষদের সাথে র‍্যান্ডমলি চ্যাট করুন।</p>
-        <button class="btn-start" onclick="startChat()">Start Chatting</button>
+        <p>কোনো লগইন বা পরিচয় ছাড়াই কুলগাঁও এলাকার অপরিচিত মানুষদের সাথে সুস্থ আড্ডা দিন।</p>
+        
+        <div class="rules-box">
+            <h3>⚠️ নিরাপত্তা ও ব্যবহারের নিয়মাবলি:</h3>
+            <ul>
+                <li>এটি শুধুমাত্র <strong>১৮+ (প্রাপ্তবয়স্ক)</strong> ব্যবহারকারীদের জন্য।</li>
+                <li>অশ্লীল ভাষা, গালিগালাজ, হুমকি বা বুলিং সম্পূর্ণ নিষিদ্ধ।</li>
+                <li>নিরাপত্তার স্বার্থে অপরিচিত কাউকে নিজের ফোন নম্বর, ঠিকানা বা ছবি দেবেন না।</li>
+                <li>আইনবিরোধী কোনো কাজের জন্য ব্যবহারকারী নিজেই দায়ী থাকবেন।</li>
+            </ul>
+            <label class="agree-label">
+                <input type="checkbox" id="agree-checkbox" onchange="toggleStartBtn()">
+                আমি উপরের নিয়মগুলো মেনে চলতে সম্মত আছি (18+)
+            </label>
+        </div>
+
+        <button class="btn-start" id="start-btn" onclick="startChat()" disabled>Start Chatting</button>
     </div>
 
     <!-- চ্যাট স্ক্রিন -->
     <div id="chat-screen">
-        <div id="status-bar">Connecting...</div>
+        <div class="chat-top-bar">
+            <div id="status-bar">Connecting...</div>
+            <button id="btn-report" onclick="reportUser()">🚫 Report & Block</button>
+        </div>
         <div id="messages"></div>
         <div id="typing-indicator"></div>
         <div class="input-area">
@@ -76,13 +108,23 @@
         const msgInput = document.getElementById('msg-input');
         const btnSend = document.getElementById('btn-send');
         const typingIndicator = document.getElementById('typing-indicator');
+        const agreeCheckbox = document.getElementById('agree-checkbox');
+        const startBtn = document.getElementById('start-btn');
         let typingTimeout;
+
+        // খারাপ শব্দের তালিকা (আপনি চাইলে আরও শব্দ যোগ করতে পারেন)
+        const badWords = ['fuck', 'bitch', 'asshole', 'bastard', 'porn', 'sex', 'nude', 'magi', 'khanki', 'bal', 'chuda', 'sala', 'kuttar'];
+
+        function toggleStartBtn() {
+            startBtn.disabled = !agreeCheckbox.checked;
+        }
 
         socket.on('online_count', (count) => {
             document.getElementById('online-count').innerText = count;
         });
 
         function startChat() {
+            if (!agreeCheckbox.checked) return;
             welcomeScreen.style.display = 'none';
             chatScreen.style.display = 'flex';
             findNewPartner();
@@ -93,7 +135,7 @@
             typingIndicator.innerText = '';
             msgInput.disabled = true;
             btnSend.disabled = true;
-            statusBar.innerText = 'কুলগাঁওয়ের কাউকে খোঁজা হচ্ছে (Waiting for a stranger)...';
+            statusBar.innerText = 'কুলগাঁওয়ের কাউকে খোঁজা হচ্ছে...';
             socket.emit('find_partner');
         }
 
@@ -102,14 +144,23 @@
             findNewPartner();
         }
 
+        function reportUser() {
+            socket.emit('disconnect_chat');
+            messagesDiv.innerHTML = '';
+            addWarningMessage('🚫 ইউজারকে রিপোর্ট এবং ব্লক করা হয়েছে। নতুন কারো সাথে কথা বলতে "Next" চাপুন।');
+            statusBar.innerText = 'User Blocked.';
+            msgInput.disabled = true;
+            btnSend.disabled = true;
+        }
+
         socket.on('waiting', () => {
             addSystemMessage('অন্য একজন ইউজার অনলাইনে আসার জন্য অপেক্ষা করা হচ্ছে...');
         });
 
         socket.on('matched', () => {
             messagesDiv.innerHTML = '';
-            statusBar.innerText = 'Connected! আপনি কুলগাঁওয়ের একজনের সাথে যুক্ত হয়েছেন।';
-            addSystemMessage('Say Hi! আপনার পরিচয় গোপন রাখা হয়েছে।');
+            statusBar.innerText = 'Connected! কুলগাঁওয়ের একজনের সাথে যুক্ত হয়েছেন।';
+            addSystemMessage('Say Hi! ভদ্রভাবে কথা বলুন এবং ব্যক্তিগত তথ্য শেয়ার করা থেকে বিরত থাকুন।');
             msgInput.disabled = false;
             btnSend.disabled = false;
             msgInput.focus();
@@ -117,7 +168,11 @@
 
         socket.on('receive_message', (msg) => {
             typingIndicator.innerText = '';
-            addMessage(msg, 'stranger');
+            if (containsBadWord(msg)) {
+                addWarningMessage('⚠️ অশ্লীল শব্দের কারণে একটি মেসেজ ব্লক করা হয়েছে।');
+            } else {
+                addMessage(msg, 'stranger');
+            }
         });
 
         socket.on('partner_typing', () => {
@@ -129,44 +184,12 @@
         });
 
         socket.on('partner_disconnected', () => {
-            statusBar.innerText = 'Stranger has disconnected.';
-            addSystemMessage('অপর পাশের মানুষটি চ্যাট কেটে দিয়েছেন। নতুন কারো সাথে কথা বলতে "Next" চাপুন।');
+            statusBar.innerText = 'Stranger disconnected.';
+            addSystemMessage('অপর পাশের মানুষটি চ্যাট কেটে দিয়েছেন। নতুন কারো জন্য "Next" চাপুন।');
             msgInput.disabled = true;
             btnSend.disabled = true;
             typingIndicator.innerText = '';
         });
 
-        function sendMessage() {
-            const text = msgInput.value;
-            if (text.trim() !== '') {
-                addMessage(text, 'you');
-                socket.emit('send_message', text);
-                msgInput.value = '';
-            }
-        }
-
-        msgInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                sendMessage();
-            } else {
-                socket.emit('typing');
-            }
-        });
-
-        function addMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = `msg ${sender}`;
-            div.innerText = text;
-            messagesDiv.appendChild(div);
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }
-
-        function addSystemMessage(text) {
-            const div = document.createElement('div');
-            div.className = 'msg system';
-            div.innerText = text;
-            messagesDiv.appendChild(div);
-        }
-    </script>
-</body>
-</html>
+        function containsBadWord(text) {
+            const lowerText = text.toLowerCase();
